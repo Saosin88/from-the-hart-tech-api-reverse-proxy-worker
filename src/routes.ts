@@ -50,6 +50,9 @@ export const apiEndpointsMap = {
 				'/auth/register': { validateTurnstileToken: false },
 				'/auth/forgot-password': { validateTurnstileToken: false },
 				'/auth/resend-verification': { validateAccessToken: true },
+				'/auth/lookup': { validateAccessToken: true },
+				'/auth/entitlements': { validateAccessToken: true },
+				'/auth/entitlements/revoke': { validateAccessToken: true },
 			},
 		},
 		'/storage': {
@@ -90,6 +93,9 @@ export const apiEndpointsMap = {
 				'/auth/register': { validateTurnstileToken: true },
 				'/auth/forgot-password': { validateTurnstileToken: true },
 				'/auth/resend-verification': { validateAccessToken: true },
+				'/auth/lookup': { validateAccessToken: true },
+				'/auth/entitlements': { validateAccessToken: true },
+				'/auth/entitlements/revoke': { validateAccessToken: true },
 			},
 		},
 		'/storage': {
@@ -130,6 +136,9 @@ export const apiEndpointsMap = {
 				'/auth/register': { validateTurnstileToken: true },
 				'/auth/forgot-password': { validateTurnstileToken: true },
 				'/auth/resend-verification': { validateAccessToken: true },
+				'/auth/lookup': { validateAccessToken: true },
+				'/auth/entitlements': { validateAccessToken: true },
+				'/auth/entitlements/revoke': { validateAccessToken: true },
 			},
 		},
 		'/identity': {
