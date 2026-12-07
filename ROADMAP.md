@@ -9,6 +9,7 @@ A single Cloudflare Worker in front of Auth (GCP Cloud Run), Projects and Storag
 ## Known constraints (not defects)
 
 - **CORS is method-gated at the gateway, not only on preflight.** `allowedMethods` doubles as a request filter, so removing a method there makes it unreachable rather than merely unavailable to browsers. Keep the list aligned with each service's real surface.
+- **GET/HEAD bodies are discarded, and SigV4 signs the empty-body hash.** `addAwsSignatureToRequest()` drops any body on GET/HEAD and sets `x-amz-content-sha256` to the empty-string hash so the signature matches what is actually forwarded. If GET/HEAD bodies are ever forwarded instead, the real body hash must be signed — otherwise SigV4 fails with `SignatureDoesNotMatch`.
 - **The storage CDN origin sends no CORS headers.** The CloudFront cache policy sets `headers_config { header_behavior = "none" }` and has no `ResponseHeadersPolicy`, so signed object responses carry no `Access-Control-Allow-Origin`. Browser `fetch()` of a signed file URL will be blocked; `<img>`, `<video>`, and top-level navigation still work. See `from-the-hart-storage/ROADMAP.md` item 8.
 
 ## Where the full reasoning lives

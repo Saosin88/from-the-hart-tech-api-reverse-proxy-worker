@@ -95,8 +95,9 @@ export async function addAwsSignatureToRequest(request: Request, config: Config)
 
 	let bodyHash = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'; // Empty string hash
 	const bodyBuffer = await getRequestBodyBuffer(requestToSign);
+	const willSendBody = bodyBuffer !== null && method !== 'GET' && method !== 'HEAD';
 
-	if (bodyBuffer) {
+	if (willSendBody) {
 		bodyHash = toHex(await sha256(bodyBuffer));
 	}
 
@@ -145,7 +146,7 @@ export async function addAwsSignatureToRequest(request: Request, config: Config)
 		headers,
 	};
 
-	if (bodyBuffer && method !== 'GET' && method !== 'HEAD') {
+	if (willSendBody) {
 		requestInit.body = bodyBuffer;
 		(requestInit as any).duplex = 'half';
 	} else {
