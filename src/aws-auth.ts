@@ -148,6 +148,8 @@ export async function addAwsSignatureToRequest(request: Request, config: Config)
 	if (bodyBuffer && method !== 'GET' && method !== 'HEAD') {
 		requestInit.body = bodyBuffer;
 		(requestInit as any).duplex = 'half';
+	} else {
+		headers.delete('content-length');
 	}
 
 	return new Request(url, requestInit);
